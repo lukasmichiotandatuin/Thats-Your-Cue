@@ -7604,6 +7604,7 @@ const xmlText = `
 </xml>
 `;
 
+    
 // Parse the starter XML with the browser's native XML parser.
 // This avoids relying on textToDom, which is not exposed by this PXT build.
 const xmlDocument = new DOMParser().parseFromString(xmlText, "text/xml");
@@ -7615,8 +7616,6 @@ const xmlDom = xmlDocument.documentElement;
 Blockly.Xml.domToWorkspace(xmlDom, workspace);
 
 syncBlocksToJS();
-
-    // Play the original embedded sounds and only evaluate detachment after dragging has finished.
 
 const detachedCheckTimers = new Map();
 let isDraggingBlock = false;
