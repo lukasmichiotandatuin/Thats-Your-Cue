@@ -7604,7 +7604,14 @@ const xmlText = `
 </xml>
 `;
 
-const xmlDom = Blockly.utils.xml.textToDom(xmlText);
+// Parse the starter XML with the browser's native XML parser.
+// This avoids relying on textToDom, which is not exposed by this PXT build.
+const xmlDocument = new DOMParser().parseFromString(xmlText, "text/xml");
+const parserError = xmlDocument.querySelector("parsererror");
+if (parserError) {
+  throw new Error("The starter Blockly XML is invalid: " + parserError.textContent);
+}
+const xmlDom = xmlDocument.documentElement;
 Blockly.Xml.domToWorkspace(xmlDom, workspace);
 
 syncBlocksToJS();
