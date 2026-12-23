@@ -3148,11 +3148,28 @@ end
   console.log("PXT JavaScript generator compatibility bridge ready.");
 })();
 
-const javascript =
-  (window.javascript && window.javascript.javascriptGenerator)
-    ? window.javascript
-    : { javascriptGenerator: window.javascriptGenerator || Blockly.JavaScript || Blockly.javascriptGenerator };
-const javascriptGenerator = javascript.javascriptGenerator;
+// Global PXT Blockly generator namespace
+window.javascript = window.javascript || {};
+
+window.javascript.javascriptGenerator =
+  window.javascript.javascriptGenerator ||
+  window.javascriptGenerator ||
+  Blockly.JavaScript ||
+  Blockly.javascriptGenerator;
+
+window.javascript.Order = window.javascript.Order || {
+  ATOMIC: Blockly.JavaScript.ORDER_ATOMIC,
+  NONE: Blockly.JavaScript.ORDER_NONE,
+  FUNCTION_CALL: Blockly.JavaScript.ORDER_FUNCTION_CALL,
+  DIVISION: Blockly.JavaScript.ORDER_DIVISION,
+  MULTIPLICATIVE: Blockly.JavaScript.ORDER_MULTIPLICATION,
+  ADDITIVE: Blockly.JavaScript.ORDER_ADDITION,
+  RELATIONAL: Blockly.JavaScript.ORDER_RELATIONAL,
+  EQUALITY: Blockly.JavaScript.ORDER_EQUALITY,
+  LOGICAL_AND: Blockly.JavaScript.ORDER_LOGICAL_AND
+};
+
+const javascriptGenerator = window.javascript.javascriptGenerator;
 const jsGen = javascriptGenerator;
 
 if (!javascriptGenerator.forBlock) javascriptGenerator.forBlock = {};
